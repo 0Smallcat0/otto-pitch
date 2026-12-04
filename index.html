@@ -469,7 +469,7 @@ AI 在 Otto 裡，用證交所的資料做研究，五年每天、連下市的�
   <h1>五年總報酬贏不贏，要看哪天結算：<span class="nw">同一條規則，早兩個月結算就輸 0050</span></h1>
   <div class="chartwrap chart" data-chart="case" style="margin-top:20px"></div>
   <div class="next" data-step="1" style="margin-top:6px"><b>所以</b>只看一個結算日，輸贏會跟著結算日翻轉：這兩個月說法幾乎沒動，是 0050 跌了 17%，才變成贏。Otto 把五年切成前後兩段，每段<b style="color:inherit;margin:0">報酬和夏普值（每承擔一分風險賺多少）都比 0050 高</b>才算贏</div>
-  <div class="foot"><span class="src">出處：Otto 測試 exam-0001（2026-11-28，Claude Haiku 寫規則，扣手續費、證交稅、價差，資料到 2026-11-27）；9 月 30 日結算為同一規則重跑（2026-12-04）。起點都是 100，每月底一點；0050 含配息再投入。第 10、11、13 頁測到 2026-11-30，所以 0050 數字不同</span><span class="pg"></span></div>
+  <div class="foot"><span class="src">出處：Otto 測試 exam-0001（2026-11-28，Claude Haiku 寫規則，扣手續費、證交稅、價差，資料到 2026-11-27）；9 月 30 日結算為同一規則重跑（2026-12-04）。起點都是 100，每月底一點；0050 含配息再投入。第 10、12 頁測到 2026-11-30，所以 0050 數字不同</span><span class="pg"></span></div>
   <aside class="notes"><div class="must">看這個說法，強者恆強。11 月 27 日結算，五年賺 232%，贏 0050。
 可是同一條規則，9 月 30 日結算，就輸 0050。
 （按一下）輸贏會跟著結算日翻轉：是 0050 跌了，它才變成贏。所以 Otto 把五年切成前後兩段，兩段都要贏。</div><div class="hint">【操作】念完第二句按一次。
@@ -514,20 +514,12 @@ AI 在 Otto 裡，用證交所的資料做研究，五年每天、連下市的�
     <figure><img src="assets/otto-demo-kf4.jpg" alt=""><figcaption>④ 判定未通過</figcaption></figure>
   </div>
   <div class="res" data-step="1">結果：五年 <b>+27%</b>，同期 0050 <b>+227%</b>；前後兩段報酬和夏普值都輸 0050，<b>判定未通過</b></div>
-  <div class="foot"><span class="src">錄影：Otto 實機操作，2026-12-01（exam-0031，規則由 Claude Haiku 5.5 寫，扣手續費、證交稅、價差；走勢圖見下一頁）</span><span class="pg"></span></div>
+  <div class="foot"><span class="src">錄影：Otto 實機操作，2026-12-01（exam-0031，規則由 Claude Haiku 5.5 寫，扣手續費、證交稅、價差）</span><span class="pg"></span></div>
   <aside class="notes"><div class="must">實際跑一次給大家看，就是剛才那句說法。
 （點影片播放；播放中不說話）
 五年賺 27%，同期 0050 賺 227%，判定未通過。</div><div class="hint">【操作】影片播完按一次，出現結果那行。
 【被問到才答】影片裡的 0.3%，是校正「同一個說法試很多次，總會碰巧贏一次」的參考數；判定只看兩段的報酬和夏普值是不是都贏 0050。
 【被問到才答】Otto 在這台筆電上執行，不碰客戶資料，也不接真實帳戶。</div></aside>
-</section>
-
-<!-- ===================== 11 例子五年走勢（原附錄 A5） ===================== -->
-<section class="slide light" data-sec="7">
-  <h1>月營收＋外資的說法五年有賺，<span class="nw">卻遠輸直接買 0050</span></h1>
-  <div class="chartwrap chart" data-chart="equity"></div>
-  <div class="foot"><span class="src">出處：Otto 測試 exam-0031；2021-11-02～2026-11-30，扣手續費、證交稅、價差；兩條線起點都是 100，每月底一點</span><span class="pg"></span></div>
-  <aside class="notes"><div class="must">這是它五年的走勢：有賺，卻遠輸直接買 0050。</div><div class="hint">【被問到才答】換算成每年，這個說法賺 4.82%，0050 賺 26.31%。0050 的報酬有還原分割和配息；11 月 2 日收盤買進。</div></aside>
 </section>
 
 <!-- ===================== 12 擋得住假的贏 ===================== -->
@@ -697,17 +689,17 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
   <h1 style="font-size:50px">主要數字都有原始紀錄：金管會調查、Otto 測試紀錄、團隊計分表</h1>
   <table class="t" style="font-size:21px">
     <tr><th>數字</th><th>頁</th><th>原始紀錄</th></tr>
-    <tr><td>383 家、56%、第 1 名挑戰 29%、164／33 家</td><td>2、18</td><td>金管會調查結果摘要（附件一），2026-10-15</td></tr>
+    <tr><td>383 家、56%、第 1 名挑戰 29%、164／33 家</td><td>2、17</td><td>金管會調查結果摘要（附件一），2026-10-15</td></tr>
     <tr><td>3 次錯 1 次（8.3% 算成 16.7%）；Otto 3 次全對</td><td>2、3、4</td><td>Otto 實測 2026-11-25（RESULT-v2，題 a）</td></tr>
     <tr><td>10.5 秒對 242.8 秒、51,862 對 197,142 tokens</td><td>4</td><td>Otto 實測 2026-11-25（RESULT-v2，題 b，Claude Sonnet，每格 3 次取中位數）</td></tr>
     <tr><td>27 種寫法 −84%～+274%、4 種贏；不扣成本 +40.7% → +26.7%；1,118 檔中 26 檔停止交易</td><td>7</td><td>Otto 回測 2026-12-04（同一資料到 2026-11-27）；exam-0001 成本欄；證交所每日收盤資料</td></tr>
     <tr><td>強者恆強 11/27 結算 +232% 對 +208%；9/30 結算 +229% 對 +273%；兩段 +42%／+45%、+133%／+112%</td><td>8、9</td><td>Otto 測試紀錄 exam-0001（2026-11-28；資料 2021-11-05～2026-11-27）；9/30 為同一規則重跑（2026-12-04）</td></tr>
-    <tr><td>例子五年 +27% 對 0050 +227%</td><td>10、11</td><td>Otto 測試 exam-0031（2026-12-01；資料 2021-11-02～2026-11-30）；月底淨值取自重跑紀錄，與封存結果一致</td></tr>
-    <tr><td>0／16、7 個說法、13 次五年就輸、3 次五年贏</td><td>12</td><td>Otto 測試紀錄 exams.jsonl，16 筆（2026-11-28～12-01）</td></tr>
-    <tr><td>奇鋐通過、台積電證據不足、0050 未通過</td><td>13</td><td>Otto 對照組實測 2026-12-01（posctl、posctl2；期間同 exam-0031）；只買 0050 的成本明細為同設定重跑（2026-12-04）</td></tr>
-    <tr><td>遮股名 +4.78% → +1.36%</td><td>14</td><td>Otto 遮名重播實驗 r120（120 個日期，2026-11-28 由原始答案重算）</td></tr>
-    <tr><td>8 個平台、兩軸各 5 項</td><td>15、16</td><td>團隊逐項計分表，54 條原文逐字核對（2026-11-29）</td></tr>
-    <tr><td>一頁報告</td><td>17</td><td>Otto 測試報告 exam-0031（2026-12-04 匯出）</td></tr>
+    <tr><td>例子五年 +27% 對 0050 +227%</td><td>10</td><td>Otto 測試 exam-0031（2026-12-01；資料 2021-11-02～2026-11-30）；月底淨值取自重跑紀錄，與封存結果一致</td></tr>
+    <tr><td>0／16、7 個說法、13 次五年就輸、3 次五年贏</td><td>11</td><td>Otto 測試紀錄 exams.jsonl，16 筆（2026-11-28～12-01）</td></tr>
+    <tr><td>奇鋐通過、台積電證據不足、0050 未通過</td><td>12</td><td>Otto 對照組實測 2026-12-01（posctl、posctl2；期間同 exam-0031）；只買 0050 的成本明細為同設定重跑（2026-12-04）</td></tr>
+    <tr><td>遮股名 +4.78% → +1.36%</td><td>13</td><td>Otto 遮名重播實驗 r120（120 個日期，2026-11-28 由原始答案重算）</td></tr>
+    <tr><td>8 個平台、兩軸各 5 項</td><td>14、15</td><td>團隊逐項計分表，54 條原文逐字核對（2026-11-29）</td></tr>
+    <tr><td>一頁報告</td><td>16</td><td>Otto 測試報告 exam-0031（2026-12-04 匯出）</td></tr>
     <tr><td>6 週 6 萬、一年約 36 萬</td><td>A2</td><td>團隊提案</td></tr>
   </table>
   <div class="foot"><span class="src">各數字的出處也寫在該頁頁尾；文獻全名見附錄 A5</span><span class="pg"></span></div>
@@ -725,11 +717,11 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
     <tr><td class="ws">7</td><td>Arnott, R. D., Harvey, C. R., &amp; Markowitz, H. (2019). A backtesting protocol in the era of machine learning. <i>The Journal of Financial Data Science, 1</i>(1), 64–74. doi:10.3905/jfds.2019.1.064</td></tr>
     <tr><td class="ws">9</td><td>Sharpe, W. F. (1994). The Sharpe ratio. <i>The Journal of Portfolio Management, 21</i>(1), 49–58. doi:10.3905/jpm.1994.409501</td></tr>
     <tr><td class="ws">9</td><td>Harvey, C. R., &amp; Liu, Y. (2015). Backtesting. <i>The Journal of Portfolio Management, 42</i>(1), 13–28. doi:10.3905/jpm.2015.42.1.013</td></tr>
-    <tr><td class="ws">14</td><td>Glasserman, P., &amp; Lin, C. (2023). Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis. <i>The Journal of Financial Data Science, 6</i>(1), 25–42. doi:10.3905/jfds.2023.1.143</td></tr>
-    <tr><td class="ws">14</td><td>Lopez-Lira, A., Tang, Y., &amp; Zhu, M. (2025). The memorization problem: Can we trust LLMs' economic forecasts? arXiv:2504.14765</td></tr>
-    <tr><td class="ws">2、18</td><td>金融監督管理委員會（2026-10-15）。金融業者及周邊單位應用 AI 之調查結果摘要（新聞稿附件一）</td></tr>
-    <tr><td class="ws">17、18</td><td>中華民國證券投資信託暨顧問商業同業公會。證券投資信託事業證券投資顧問事業運用人工智慧技術作業規範，第 10 條（證券暨期貨法令判解查詢系統）</td></tr>
-    <tr><td class="ws">15、16</td><td>8 個平台與評測的官網、說明文件、GitHub 與論文：QuantConnect、FinLab、Strategy Arena Lab、Helvetic Research、AI-Trader、StockBench、FinMCP-Bench、FinanceBench（2026-11-29 讀取，54 條原文逐字核對）</td></tr>
+    <tr><td class="ws">13</td><td>Glasserman, P., &amp; Lin, C. (2023). Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis. <i>The Journal of Financial Data Science, 6</i>(1), 25–42. doi:10.3905/jfds.2023.1.143</td></tr>
+    <tr><td class="ws">13</td><td>Lopez-Lira, A., Tang, Y., &amp; Zhu, M. (2025). The memorization problem: Can we trust LLMs' economic forecasts? arXiv:2504.14765</td></tr>
+    <tr><td class="ws">2、17</td><td>金融監督管理委員會（2026-10-15）。金融業者及周邊單位應用 AI 之調查結果摘要（新聞稿附件一）</td></tr>
+    <tr><td class="ws">16、17</td><td>中華民國證券投資信託暨顧問商業同業公會。證券投資信託事業證券投資顧問事業運用人工智慧技術作業規範，第 10 條（證券暨期貨法令判解查詢系統）</td></tr>
+    <tr><td class="ws">14、15</td><td>8 個平台與評測的官網、說明文件、GitHub 與論文：QuantConnect、FinLab、Strategy Arena Lab、Helvetic Research、AI-Trader、StockBench、FinMCP-Bench、FinanceBench（2026-11-29 讀取，54 條原文逐字核對）</td></tr>
   </table>
   <div class="foot"><span class="src">書目資料依 DOI 的 Crossref 紀錄核對；內文依作者公開版本或 arXiv 摘要核對（2026-12-04）</span><span class="pg"></span></div>
   <aside class="notes"><div class="hint">【被問到時】照這張表說：哪一頁的做法，依據哪一篇。</div></aside>
