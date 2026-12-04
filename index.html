@@ -455,13 +455,13 @@ AI 在 Otto 裡，用證交所的資料做研究，五年每天、連下市的�
   <div>
   <table class="t" style="font-size:34px;margin-top:36px">
     <tr><th>期間</th><th class="num">這個說法</th><th class="num">0050</th><th>比 0050</th></tr>
-    <tr data-step="1"><td>整段五年<small style="font-size:24px;opacity:.7;margin-left:14px">2021-11～2026-11</small></td><td class="num">+232%</td><td class="num">+208%</td><td>報酬贏</td></tr>
-    <tr data-step="2"><td>前七成<small style="font-size:24px;opacity:.7;margin-left:14px">2021-11～2025-05，約三年半</small></td><td class="num">+42%</td><td class="num">+45%</td><td style="color:var(--amber-deep);font-weight:700">報酬、夏普值都輸</td></tr>
-    <tr data-step="2"><td>後三成<small style="font-size:24px;opacity:.7;margin-left:14px">2025-05～2026-11，約一年半</small></td><td class="num">+133%</td><td class="num">+112%</td><td>報酬贏</td></tr>
+    <tr data-step="1"><td>整段五年<small style="font-size:24px;opacity:.7;margin-left:14px">2021-11-05～2026-11-27</small></td><td class="num">+232%</td><td class="num">+208%</td><td>報酬贏</td></tr>
+    <tr data-step="2"><td>前七成<small style="font-size:24px;opacity:.7;margin-left:14px">2021-11-05～2025-05-27，約三年半</small></td><td class="num">+42%</td><td class="num">+45%</td><td style="color:var(--amber-deep);font-weight:700">報酬、夏普值都輸</td></tr>
+    <tr data-step="2"><td>後三成<small style="font-size:24px;opacity:.7;margin-left:14px">2025-05-28～2026-11-27，約一年半</small></td><td class="num">+133%</td><td class="num">+112%</td><td>報酬贏</td></tr>
   </table>
   <div class="next" data-step="3" style="margin-top:40px"><b>所以</b>五年贏的部分全靠最後一年半；前後兩段都要贏，才不是某一段碰巧贏</div>
   </div>
-  <div class="foot"><span class="src">出處：Otto 測試紀錄 exam-0001（2026-11-28，規則由 Claude Haiku 寫，扣手續費、證交稅、價差）。說法：買過去 3 個月漲最多的 5 檔股票，每兩週換一次。夏普值＝每承擔一分風險賺多少。後三成是 Otto 的預設，機構可在一成到五成之間調</span><span class="pg"></span></div>
+  <div class="foot"><span class="src">出處：Otto 測試紀錄 exam-0001（2026-11-28，規則由 Claude Haiku 寫，扣手續費、證交稅、價差）。說法：買過去 3 個月漲最多的 5 檔股票，每兩週換一次。夏普值＝每承擔一分風險賺多少。後三成是 Otto 的預設，機構可在一成到五成之間調。這次測試資料到 2026-11-27，第 10、11、13 頁的測試從 2021-11-02 到 2026-11-30，所以同期 0050 的數字不同</span><span class="pg"></span></div>
   <aside class="notes"><div class="must">為什麼要切兩段？看這個說法，強者恆強：五年賺 232%，贏 0050 的 208%。
 （按一下）但切開看，前三年半它其實輸 0050，五年贏的部分全靠最後一年半。
 （按一下）只看五年總數會看錯，所以前後兩段都要贏，才不是某一段碰巧贏。</div><div class="hint">【操作】念一句按一次。
@@ -490,7 +490,7 @@ AI 在 Otto 裡，用證交所的資料做研究，五年每天、連下市的�
   <aside class="notes"><div class="must">所以五年依交易日切成前七成、後三成。
 兩段的報酬，和夏普值，也就是每承擔一分風險賺多少，都要贏 0050，才通過。
 任何一段兩項都輸，就是未通過；其他叫證據不足。</div><div class="hint">【操作】念一句按一次。
-【被問到才答】為什麼切兩段：兩段都要贏，才不是某一段碰巧贏。後三成是 Otto 的預設，機構可在一成到五成之間調。</div></aside>
+【被問到才答】為什麼切兩段：像第 8 頁的強者恆強，五年贏 0050，但贏的全在最後一年半，前三年半其實輸；只看五年會看錯，所以兩段都要贏。後三成是 Otto 的預設，機構可在一成到五成之間調。</div></aside>
 </section>
 
 <!-- ===================== 7 錄影 ===================== -->
@@ -580,7 +580,7 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
     <tr><th rowspan="2">平台</th><th colspan="6" style="text-align:center">研究工具（工作環境）</th><th colspan="6" style="text-align:center">檢驗 AI 說的話</th></tr>
     <tr><th class="mk">資料</th><th class="mk">AI 工具</th><th class="mk">回測<br>含成本</th><th class="mk">模擬<br>交易</th><th class="mk">核對<br>AI 數字</th><th class="num">分</th><th class="mk">規則先<br>封存才測</th><th class="mk">記下<br>每次嘗試</th><th class="mk">換 AI 比</th><th class="mk">遮股名<br>再測</th><th class="mk">紀錄改了<br>查得出</th><th class="num">分</th></tr>
     <tr><td class="y">Otto</td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="num y"><b>5</b></td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="mk y">●</td><td class="num y"><b>5</b></td></tr>
-    <tr><td class="">Strategy Arena Lab</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">◐</td><td class="num"><b>4</b></td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">×</td><td class="mk">●</td><td class="num"><b>4</b></td></tr>
+    <tr><td class="">Strategy Arena Lab</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●<small style="font-size:16px">停用</small></td><td class="mk">◐</td><td class="num"><b>4</b></td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">×</td><td class="mk">●</td><td class="num"><b>4</b></td></tr>
     <tr><td class="">QuantConnect</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk no">—</td><td class="num"><b>4</b></td><td class="mk">◐</td><td class="mk no">—</td><td class="mk">◐</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>0</b></td></tr>
     <tr><td class="">FinLab</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>3</b></td><td class="mk">◐</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>0</b></td></tr>
     <tr><td class="">Helvetic Research</td><td class="mk">●</td><td class="mk">●</td><td class="mk">●</td><td class="mk no">—</td><td class="mk">◐</td><td class="num"><b>3</b></td><td class="mk">◐</td><td class="mk">●</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk">◐</td><td class="num"><b>1</b></td></tr>
@@ -589,7 +589,7 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
     <tr><td class="">FinMCP-Bench</td><td class="mk no">—</td><td class="mk">●</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>1</b></td><td class="mk no">—</td><td class="mk no">—</td><td class="mk">●</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>1</b></td></tr>
     <tr><td class="">FinanceBench</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="mk no">—</td><td class="num"><b>0</b></td><td class="mk no">—</td><td class="mk no">—</td><td class="mk">●</td><td class="mk">◐</td><td class="mk no">—</td><td class="num"><b>1</b></td></tr>
   </table>
-  <div class="foot"><span class="src">●＝原文寫到（計分）　◐＝有類似功能但不符定義（不計分）　×＝原文明說沒有　—＝讀過主要文件沒找到；舊版＝只在舊版說明寫到。出處：各平台官網、說明文件、GitHub 與論文，團隊逐項計分，54 條原文逐字核對（2026-11-29 讀取；QuantConnect、FinLab 於 2026-12-04 重讀）；Otto 依本機實測</span><span class="pg"></span></div>
+  <div class="foot"><span class="src">●＝原文寫到（計分）　◐＝有類似功能但不符定義（不計分）　×＝原文明說沒有　—＝讀過主要文件沒找到；舊版＝只在舊版說明寫到；停用＝官方寫明 2026-11-20 起停用。出處：各平台官網、說明文件、GitHub 與論文，團隊逐項計分，54 條原文逐字核對（2026-11-29 讀取；QuantConnect、FinLab 於 2026-12-04 重讀）；Otto 依本機實測</span><span class="pg"></span></div>
   <aside class="notes"><div class="must">這是逐項明細。</div><div class="hint">【被問到才答】有寫的才算分，只有近似功能的不算。最接近的 Strategy Arena Lab 主要測加密貨幣，也明說沒有遮股名再測。StockBench 只把測試期間放在模型訓練資料之後，沒有遮股名再測。</div></aside>
 </section>
 
@@ -647,7 +647,7 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
     <tr><td>規則存檔</td><td>回測前先存檔、鎖定，改一個字就對不上</td></tr>
   </table>
   <div class="foot"><span class="src">出處：Otto 測試卡與測試結果（exams.jsonl）、判定程式與成本模型設定</span><span class="pg"></span></div>
-  <aside class="notes"><div class="hint">【被問到時】兩段都要贏，才擋得掉只在某一段碰巧贏的說法。後三成是 Otto 的預設，機構可在一成到五成之間調。</div></aside>
+  <aside class="notes"><div class="hint">【被問到時】像第 8 頁的強者恆強，五年贏 0050，但贏的全在最後一年半，前三年半其實輸；只看五年會看錯，所以兩段都要贏。後三成是 Otto 的預設，機構可在一成到五成之間調。</div></aside>
 </section>
 
 <section class="slide light" data-appx="A2" data-sec="0">
@@ -670,7 +670,7 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
   <h1 style="font-size:50px">規則改一個字就查得出；只做模擬交易、不碰客戶資料</h1>
   <div class="qa" style="font-size:22px">
     <div><b>Q7 紀錄怎麼防竄改？</b><span>規則在回測前先存檔，研究紀錄由外部機構蓋時間章。原檔只要改一個字，一比對就對不上。</span></div>
-    <div><b>Q8 為什麼五年要切成兩段？</b><span>兩段都要贏，才不是某一段碰巧贏。兩段的報酬和夏普值都贏 0050，才算通過。後三成是 Otto 的預設，機構可在一成到五成之間調。</span></div>
+    <div><b>Q8 為什麼五年要切成兩段？</b><span>只看五年會看錯：強者恆強五年贏 0050，但贏的全在最後一年半，前三年半其實輸（見第 8 頁）。所以兩段的報酬和夏普值都要贏 0050，才算通過。後三成是 Otto 的預設，機構可在一成到五成之間調。</span></div>
     <div><b>Q9 AI 會不會作弊？</b><span>考試時 AI 只寫規則，回測和判定由 Otto 做。讓 AI 選股時，把股名、股號換成假名再考一次。</span></div>
     <div><b>Q10 連網會不會洩漏資料？</b><span>Otto 只用證交所的公開資料，不碰客戶資料，也不接真實帳戶；只做模擬交易。</span></div>
     <div><b>Q11 算不算投資建議、需要什麼執照？</b><span>只做模擬交易，不接真實帳戶，不對外給投資建議；使用者是本身持有證照的投信投顧人員。上線前完成投信投顧法的法遵評估。</span></div>
@@ -689,10 +689,10 @@ Otto 把股名換成假名再考：看得到股名，平均比 0050 多賺 4.78%
     <tr><td>383 家、56%、第 1 名挑戰 29%、164／33 家</td><td>2、18</td><td>金管會調查結果摘要（附件一），2026-10-15</td></tr>
     <tr><td>3 次錯 1 次（8.3% 算成 16.7%）；Otto 3 次全對</td><td>2、3、4</td><td>Otto 實測 2026-11-25（RESULT-v2，題 a）</td></tr>
     <tr><td>10.5 秒對 242.8 秒、51,862 對 197,142 tokens</td><td>4</td><td>Otto 實測 2026-11-25（RESULT-v2，題 b，Claude Sonnet，每格 3 次取中位數）</td></tr>
-    <tr><td>強者恆強五年 +232% 對 0050 +208%；前七成 +42% 對 +45%</td><td>8</td><td>Otto 測試紀錄 exam-0001（2026-11-28）</td></tr>
-    <tr><td>例子五年 +27% 對 0050 +227%</td><td>10、11</td><td>Otto 測試 exam-0031（2026-12-01）；月底淨值取自重跑紀錄，與封存結果一致</td></tr>
+    <tr><td>強者恆強五年 +232% 對 0050 +208%；前七成 +42% 對 +45%</td><td>8</td><td>Otto 測試紀錄 exam-0001（2026-11-28；資料 2021-11-05～2026-11-27）</td></tr>
+    <tr><td>例子五年 +27% 對 0050 +227%</td><td>10、11</td><td>Otto 測試 exam-0031（2026-12-01；資料 2021-11-02～2026-11-30）；月底淨值取自重跑紀錄，與封存結果一致</td></tr>
     <tr><td>0／16、7 個說法、13 次五年就輸、3 次五年贏</td><td>12</td><td>Otto 測試紀錄 exams.jsonl，16 筆（2026-11-28～12-01）</td></tr>
-    <tr><td>奇鋐通過、台積電證據不足、0050 未通過</td><td>13</td><td>Otto 對照組實測 2026-12-01（posctl、posctl2）</td></tr>
+    <tr><td>奇鋐通過、台積電證據不足、0050 未通過</td><td>13</td><td>Otto 對照組實測 2026-12-01（posctl、posctl2；期間同 exam-0031）</td></tr>
     <tr><td>遮股名 +4.78% → +1.36%</td><td>14</td><td>Otto 遮名重播實驗 r120（120 個日期，2026-11-28 由原始答案重算）</td></tr>
     <tr><td>8 個平台、兩軸各 5 項</td><td>15、16</td><td>團隊逐項計分表，54 條原文逐字核對（2026-11-29）</td></tr>
     <tr><td>一頁報告</td><td>17</td><td>Otto 測試報告 exam-0031（2026-12-04 匯出）</td></tr>
