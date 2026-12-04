@@ -407,14 +407,12 @@ table.t.tight th,table.t.tight td{padding:6px 12px;line-height:1.3}
   <div class="secbar">測出什麼｜研究速度</div>
   <h1>資料和工具現成，AI 做研究更快、用量更少</h1>
   <div class="chartwrap">
-    <div class="toggle"><button data-mode="time">時間</button><button data-mode="tok">AI 用量</button></div>
     <div class="chart" data-chart="speed"></div>
   </div>
   <div class="sub" style="margin-top:34px;font-size:28px">題目：找出 0050 裡，最近 20 個交易日漲最多的 5 檔。兩邊都答對，用 Otto 10.5 秒，AI 自己上網抓要 4 分鐘。</div>
   <div class="foot"><span class="src">出處：Otto 實測 2026-11-25，Claude Sonnet，每格 3 次取中位數；資料到 2026-11-24 收盤</span><span class="pg"></span></div>
-  <aside class="notes"><div class="must">Otto 也讓 AI 做研究更快。同一題，找出 0050 裡最近 20 個交易日漲最多的 5 檔：
-AI 自己上網抓要 4 分鐘，用 Otto 10.5 秒，兩邊都答對。</div><div class="hint">【操作】可按右上「AI 用量」切換。
-【被問到才答】AI 用量是 19.7 萬降到 5.2 萬，單位是 tokens，也就是 AI 的計費單位。快 23 倍。</div></aside>
+  <aside class="notes"><div class="must">Otto 也讓 AI 做研究更快、更省。同一題，找出 0050 裡最近 20 個交易日漲最多的 5 檔：
+AI 自己上網抓要 4 分鐘，用 Otto 10.5 秒，兩邊都答對；AI 用量也少了約四分之三。</div><div class="hint">【被問到才答】AI 用量是 19.7 萬降到 5.2 萬，單位是 tokens，也就是 AI 的計費單位。快 23 倍。</div></aside>
 </section>
 
 <!-- ===================== 12 誰會買 ===================== -->
@@ -1713,19 +1711,24 @@ charts.exams = function(host, api){
     const cx=L+gw*gi+gw/2;
     el("text",{x:cx,y:B+44,"text-anchor":"middle",class:"lab"},s,g.k);
     el("text",{x:cx,y:B+76,"text-anchor":"middle",class:"small"},s,g.items.length+" 次");
+    const sp=Math.min(40,(gw-40)/Math.max(1,g.items.length-1));
     g.items.forEach((e,j)=>{
-      const off=(j-(g.items.length-1)/2)*30;
+      const off=(j-(g.items.length-1)/2)*sp;
       const c=el("circle",{cx:cx+off,cy:Y(0),r:13,fill:C.ink,stroke:"#F4F0E8","stroke-width":3},s);
       tipAttr(c,"");
-      dots.push({c,e});
+      const lb=el("text",{x:cx+off,"text-anchor":"middle",class:"lab","font-weight":"700",fill:C.ink,"font-size":"22"});
+      dots.push({c,e,lb});
     });
   });
   const note=el("text",{x:R,y:T-4,"text-anchor":"end",class:"lab","font-weight":"700",fill:C.amberDeep},s,"");
   function set(mode){
-    dots.forEach(({c,e})=>{
+    dots.forEach(({c,e,lb})=>{
       const w = mode==="full" ? e.full : e.fail;
       const v = w.r - w.b;
       c.setAttribute("cy", Y(v));
+      // a dot within 10 points of the line reads as "on the line": print its value so "below" is visible
+      if(Math.abs(v)<10){ lb.textContent=(v>0?"+":"")+Math.round(v); lb.setAttribute("y", v<0 ? Y(v)+40 : Y(v)-22); s.appendChild(lb); }
+      else if(lb.parentNode) lb.remove();
       c.setAttribute("data-tip", `${e.claimFull}<br>${e.id}｜${e.model}<br>`+
         (mode==="full" ? `整段五年：說法 ${fmt(w.r)}、0050 ${fmt(w.b)}` : `沒過的那一段（${e.failWin}）：<br>報酬 說法 ${fmt(w.r)}、0050 ${fmt(w.b)}<br>賺錢效率（夏普）說法 ${w.rs}、0050 ${w.bs}`));
     });
@@ -1781,26 +1784,21 @@ charts.mask = function(host){
   el("text",{x:L,y:T-12,class:"small"},s,`AI 挑的股票，${D.masking.horizon} 個交易日後比 0050 平均多賺（%）；細線＝95% 信賴區間`);
 };
 
-charts.speed = function(host, api){
-  const W=1500,H=420,s=svg(host,W,H), x0=300, x1=1250;
-  const rowsY=[90,250];
-  const g=el("g",{},s);
-  function set(mode){
-    while(g.firstChild) g.removeChild(g.firstChild);
-    const sp=D.speed, k=mode==="time"?"sec":"tok", max=mode==="time"?250:200000;
-    const unit=v=>mode==="time"?(v>=60?`${v} 秒（約 ${Math.round(v/60)} 分鐘）`:`${v} 秒`):`${n0(v)} tokens`;
-    [["AI 自己上網抓",sp.self[k],C.ink],["用 Otto",sp.otto[k],C.amber]].forEach((r,i)=>{
-      const y=rowsY[i], w=Math.max(8,(r[1]/max)*(x1-x0));
-      el("text",{x:x0-24,y:y+52,"text-anchor":"end",class:"lab","font-weight":"700"},g,r[0]);
-      tipAttr(el("rect",{x:x0,y:y,width:w,height:80,rx:6,fill:r[2]},g),`${r[0]}：${unit(r[1])}`);
-      el("text",{x:x0+w+18,y:y+54,class:"big"},g,unit(r[1]));
+charts.speed = function(host){
+  const W=1500,H=420,s=svg(host,W,H), x0=300, x1=1000, sp=D.speed;
+  const groups=[{k:"sec",max:250,y:36,head:"花多少秒",call:"快 23 倍",unit:v=>v>=60?`${v} 秒（約 ${Math.round(v/60)} 分鐘）`:`${v} 秒`},
+                {k:"tok",max:200000,y:236,head:"AI 用量（tokens，AI 的計費單位）",call:"省約四分之三",unit:v=>`${n0(v)} tokens`}];
+  groups.forEach(G=>{
+    const h=el("text",{x:x0,y:G.y,class:"lab","font-weight":"700"},s,"");
+    el("tspan",{},h,G.head);
+    el("tspan",{fill:C.amberDeep,"font-size":"28","dx":"18"},h,G.call);
+    [["AI 自己上網抓",sp.self[G.k],C.ink],["用 Otto",sp.otto[G.k],C.amber]].forEach((r,i)=>{
+      const y=G.y+18+i*64, w=Math.max(8,(r[1]/G.max)*(x1-x0));
+      el("text",{x:x0-24,y:y+34,"text-anchor":"end",class:"lab","font-weight":"700"},s,r[0]);
+      tipAttr(el("rect",{x:x0,y:y,width:w,height:50,rx:6,fill:r[2]},s),`${r[0]}：${G.unit(r[1])}`);
+      el("text",{x:x0+w+18,y:y+38,class:"big","font-size":"34"},s,G.unit(r[1]));
     });
-    el("text",{x:x0,y:40,class:"small"},g,mode==="time"?"花多少秒（3 次取中位數）":"AI 用量（tokens，AI 的計費單位；3 次取中位數）");
-    el("text",{x:x0,y:405,class:"big",fill:C.amberDeep},g,mode==="time"?"快 23 倍":"用量省約四分之三（19.7 萬 → 5.2 萬）");
-    api.setToggle(mode);
-  }
-  api.modes={time:()=>set("time"), tok:()=>set("tok")};
-  set("time");
+  });
 };
 
 charts.plat = function(host){
